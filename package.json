@@ -1,0 +1,12 @@
+{
+  "name": "petvida-atendente",
+  "version": "1.0.0",
+  "description": "Atendente virtual de clínica veterinária com LLM (OpenRouter/Ollama)",
+  "type": "module",
+  "engines": { "node": ">=20.6" },
+  "scripts": {
+    "start": "node --env-file=.env server.js",
+    "test": "node testes.js",
+    "avaliar": "node --env-file=.env avaliar.js"
+  }
+}

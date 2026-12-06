@@ -1,0 +1,182 @@
+[
+  {
+    "id": "horario",
+    "titulo": "Horário de funcionamento",
+    "palavras": [
+      "horario",
+      "abre",
+      "fecha",
+      "aberto",
+      "funciona",
+      "domingo",
+      "sabado",
+      "feriado"
+    ],
+    "texto": "A Clínica PetVida atende de segunda a sexta das 8h às 19h e aos sábados das 8h às 13h. Não abre aos domingos. Em feriados só funciona o plantão de emergência."
+  },
+  {
+    "id": "endereco",
+    "titulo": "Endereço e contato",
+    "palavras": [
+      "endereco",
+      "onde",
+      "localizacao",
+      "telefone",
+      "contato",
+      "whatsapp",
+      "chegar",
+      "estacionamento"
+    ],
+    "texto": "Rua das Acácias, 245, Centro. Telefone e WhatsApp: (53) 3000-0000. Há estacionamento gratuito para clientes nos fundos."
+  },
+  {
+    "id": "consulta",
+    "titulo": "Consulta clínica: preço e duração",
+    "palavras": [
+      "consulta",
+      "preco",
+      "valor",
+      "custa",
+      "quanto",
+      "veterinario",
+      "clinica"
+    ],
+    "texto": "A consulta clínica geral custa R$ 120 e dura cerca de 30 minutos. O retorno em até 15 dias é gratuito. Consultas com especialistas (dermatologia, cardiologia) custam R$ 220."
+  },
+  {
+    "id": "agendamento",
+    "titulo": "Como agendar, remarcar e cancelar",
+    "palavras": [
+      "agendar",
+      "marcar",
+      "agendamento",
+      "horario",
+      "remarcar",
+      "cancelar",
+      "reserva"
+    ],
+    "texto": "Agendamentos são feitos por telefone ou WhatsApp, informando nome do tutor, espécie, nome do animal e motivo. Remarcações e cancelamentos devem ser avisados com pelo menos 4 horas de antecedência. Faltas sem aviso não têm multa."
+  },
+  {
+    "id": "vacinas",
+    "titulo": "Vacinas",
+    "palavras": [
+      "vacina",
+      "vacinar",
+      "vacinacao",
+      "v10",
+      "v8",
+      "v4",
+      "antirrabica",
+      "raiva",
+      "reforco",
+      "filhote",
+      "preco",
+      "valor",
+      "custa"
+    ],
+    "texto": "Cães: V10 (R$ 90 por dose) e antirrábica (R$ 60). Gatos: V4 (R$ 95) e antirrábica (R$ 60). Filhotes tomam 3 doses com intervalo de 21 a 30 dias; depois o reforço é anual. É preciso trazer a carteirinha de vacinação."
+  },
+  {
+    "id": "vermifugo",
+    "titulo": "Vermífugo e antipulgas",
+    "palavras": [
+      "vermifugo",
+      "verme",
+      "pulga",
+      "carrapato",
+      "antipulgas",
+      "coceira",
+      "parasita",
+      "preco",
+      "valor",
+      "custa"
+    ],
+    "texto": "Vermífugo para filhotes: a cada mês até os 6 meses. Adultos: a cada 3 a 4 meses. O valor depende do peso, entre R$ 25 e R$ 70. Antipulgas e carrapatos são prescritos na consulta."
+  },
+  {
+    "id": "banho_tosa",
+    "titulo": "Banho e tosa",
+    "palavras": [
+      "banho",
+      "tosa",
+      "tosar",
+      "pelo",
+      "higienica",
+      "petshop",
+      "unha",
+      "preco",
+      "valor",
+      "custa"
+    ],
+    "texto": "Banho: R$ 50 (porte pequeno), R$ 70 (médio) e R$ 90 (grande). Tosa higiênica: R$ 40 a mais. Atendemos cães e gatos com hora marcada, de terça a sábado. Animais com pulgas têm acréscimo de R$ 20."
+  },
+  {
+    "id": "castracao",
+    "titulo": "Castração",
+    "palavras": [
+      "castracao",
+      "castrar",
+      "cirurgia",
+      "jejum",
+      "operar",
+      "esterilizar",
+      "preco",
+      "valor",
+      "custa"
+    ],
+    "texto": "Castração de cães e gatos a partir dos 6 meses, com avaliação pré-operatória obrigatória (R$ 80, com exames de sangue). O jejum é de 8 horas para sólidos e 4 horas para água. Valores da cirurgia são informados após a avaliação."
+  },
+  {
+    "id": "emergencia",
+    "titulo": "Emergências",
+    "palavras": [
+      "emergencia",
+      "urgente",
+      "urgencia",
+      "plantao",
+      "envenenamento",
+      "convulsao",
+      "atropelamento",
+      "sangramento",
+      "engasgo",
+      "chocolate",
+      "vomito",
+      "desmaio"
+    ],
+    "texto": "Emergências (convulsão, envenenamento, atropelamento, sangramento intenso, engasgo, dificuldade para respirar, desmaio) devem ir IMEDIATAMENTE à clínica. O plantão 24 horas atende pelo telefone (53) 3000-0001, sem agendamento. Ligue antes de sair para a equipe se preparar. Não dê remédios ou alimentos por conta própria."
+  },
+  {
+    "id": "pagamento",
+    "titulo": "Formas de pagamento",
+    "palavras": [
+      "pagamento",
+      "pagar",
+      "cartao",
+      "pix",
+      "parcelar",
+      "dinheiro",
+      "convenio",
+      "plano"
+    ],
+    "texto": "Aceitamos dinheiro, PIX e cartões de débito e crédito (parcelamento em até 3x sem juros acima de R$ 150). Não trabalhamos com planos de saúde pet."
+  },
+  {
+    "id": "documentos",
+    "titulo": "Atestado de saúde para viagem",
+    "palavras": [
+      "viagem",
+      "viajar",
+      "atestado",
+      "documento",
+      "certificado",
+      "aviao",
+      "avião",
+      "transporte",
+      "preco",
+      "valor",
+      "custa"
+    ],
+    "texto": "O atestado de saúde para viagem custa R$ 150 e exige consulta feita até 10 dias antes da viagem, com vacina antirrábica em dia. Viagens internacionais exigem procedimentos extras, por isso falar com a recepção."
+  }
+]

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PetVida · Atendente virtual</title>
+<style>
+  :root { --verde: #2E9E6B; --escuro: #1A1A1A; --fundo: #F3F8F5; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, sans-serif; background: var(--fundo); color: var(--escuro); }
+  header { background: var(--verde); color: #fff; padding: 18px 24px; font-size: 22px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  #contador { font-size: 13px; font-weight: 500; opacity: .95; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+  #conversa { display: flex; flex-direction: column; gap: 12px; min-height: 300px; }
+  .msg { padding: 12px 16px; border-radius: 14px; max-width: 85%; line-height: 1.4; white-space: pre-wrap; }
+  .eu { align-self: flex-end; background: var(--verde); color: #fff; }
+  .ia { align-self: flex-start; background: #fff; }
+  .etiquetas { display: flex; gap: 6px; margin-bottom: 6px; flex-wrap: wrap; }
+  .tag { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: var(--escuro); color: #fff; }
+  .tag.alta { background: #C0392B; }
+  .tag.media { background: #B7791F; }
+  .resumo { font-size: 13px; color: #666; margin-bottom: 6px; }
+  .rodape { font-size: 12px; color: #888; margin-top: 8px; }
+  details { margin-top: 6px; font-size: 12px; }
+  pre { background: #f0f0f0; padding: 8px; border-radius: 6px; overflow-x: auto; margin: 4px 0 0; white-space: pre-wrap; }
+  form { display: flex; gap: 8px; }
+  textarea { flex: 1; padding: 12px; font: inherit; border: 2px solid var(--escuro); border-radius: 10px; resize: vertical; }
+  button { padding: 0 22px; font: inherit; font-weight: 700; border: 0; border-radius: 10px; background: var(--escuro); color: #fff; cursor: pointer; }
+  button:disabled { opacity: .5; }
+</style>
+</head>
+<body>
+<header>
+  <span>🐾 PetVida · atendente virtual</span>
+  <span id="contador">Tokens da conversa: 0</span>
+</header>
+<main>
+  <div id="conversa">
+    <div class="msg ia">Olá! Sou a atendente da PetVida. Pergunte sobre consultas, vacinas, banho e tosa, horários ou descreva uma emergência.</div>
+  </div>
+  <form id="form">
+    <textarea id="texto" rows="2" maxlength="500" placeholder="Ex.: quanto custa a vacina V10 para meu cachorro?" required></textarea>
+    <button id="enviar">Enviar</button>
+  </form>
+</main>
+<script>
+  const sessao = crypto.randomUUID();
+  const conversa = document.getElementById("conversa");
+  const form = document.getElementById("form");
+  const campo = document.getElementById("texto");
+  const botao = document.getElementById("enviar");
+  const contador = document.getElementById("contador");
+
+  function adicionar(classe, texto) {
+    const div = document.createElement("div");
+    div.className = "msg " + classe;
+    div.textContent = texto;
+    conversa.appendChild(div);
+    div.scrollIntoView({ behavior: "smooth" });
+    return div;
+  }
+
+  function criar(tag, classe, texto) {
+    const el = document.createElement(tag);
+    if (classe) el.className = classe;
+    if (texto) el.textContent = texto;
+    return el;
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const texto = campo.value.trim();
+    if (!texto) return;
+    adicionar("eu", texto);
+    campo.value = "";
+    botao.disabled = true;
+    const aguarde = adicionar("ia", "pensando...");
+
+    try {
+      const r = await fetch("/api/mensagem", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sessao, texto }),
+      });
+      const dados = await r.json();
+      aguarde.textContent = "";
+      if (!r.ok) { aguarde.textContent = dados.erro; return; }
+
+      const { intencao, especie, urgencia, resumo } = dados.triagem;
+      const etiquetas = criar("div", "etiquetas");
+      for (const [valor, extra] of [[intencao, ""], [especie, ""], ["urgência " + urgencia, urgencia === "baixa" ? "" : urgencia]]) {
+        etiquetas.appendChild(criar("span", "tag " + extra, valor));
+      }
+      const corpo = criar("div", "", dados.resposta);
+      const partes = [etiquetas, criar("div", "resumo", resumo), corpo];
+
+      if (dados.fontes.length) partes.push(criar("div", "rodape", "Fontes: " + dados.fontes.join(", ")));
+      partes.push(criar("div", "rodape", `Tokens: ${dados.tokens.mensagem} nesta mensagem`));
+
+      const detalhes = criar("details");
+      detalhes.append(criar("summary", "", "Ver JSON da classificação"), criar("pre", "", JSON.stringify(dados.triagem, null, 2)));
+      partes.push(detalhes);
+
+      aguarde.append(...partes);
+      contador.textContent = `Tokens da conversa: ${dados.tokens.sessao} / ${dados.tokens.limite}`;
+    } catch {
+      aguarde.textContent = "Servidor fora do ar?";
+    } finally {
+      botao.disabled = false;
+      campo.focus();
+    }
+  });
+
+  campo.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); }
+  });
+</script>
+</body>
+</html>
